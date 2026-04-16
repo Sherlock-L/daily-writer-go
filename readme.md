@@ -22,7 +22,7 @@
 
 ## 方法一：直接运行（推荐）
 1. 下载对应平台的可执行文件
-2. 双击运行 `daily-writer.exe`（Windows）或 `./daily-writer`（Linux/macOS）
+2. 双击运行 `daily-writer-windows-amd64.exe`（Windows）或 `./daily-writer-linux-amd64`/`./daily-writer-darwin-amd64`（Linux/macOS）
 3. 打开浏览器访问：http://127.0.0.1:9898/
 
 ## 方法二：从源码编译
@@ -30,6 +30,20 @@
 2. 进入项目目录：`cd daily-writer-go`
 3. 编译项目：`go build -o daily-writer .`
 4. 运行：`./daily-writer`
+
+## 方法三：编译多平台二进制文件
+1. 克隆项目：`git clone https://github.com/Sherlock-L/daily-writer-go.git`
+2. 进入项目目录：`cd daily-writer-go`
+3. 运行编译脚本：
+   - Windows (PowerShell)：
+     ```powershell
+     mkdir output -Force; $env:GOOS='linux'; $env:GOARCH='amd64'; go build -o output/daily-writer-linux-amd64 .; $env:GOOS='linux'; $env:GOARCH='arm64'; go build -o output/daily-writer-linux-arm64 .; $env:GOOS='windows'; $env:GOARCH='amd64'; go build -o output/daily-writer-windows-amd64.exe .; $env:GOOS='darwin'; $env:GOARCH='amd64'; go build -o output/daily-writer-darwin-amd64 .; $env:GOOS='darwin'; $env:GOARCH='arm64'; go build -o output/daily-writer-darwin-arm64 .
+     ```
+   - Linux/macOS (Bash)：
+     ```bash
+     mkdir -p output && GOOS=linux GOARCH=amd64 go build -o output/daily-writer-linux-amd64 . && GOOS=linux GOARCH=arm64 go build -o output/daily-writer-linux-arm64 . && GOOS=windows GOARCH=amd64 go build -o output/daily-writer-windows-amd64.exe . && GOOS=darwin GOARCH=amd64 go build -o output/daily-writer-darwin-amd64 . && GOOS=darwin GOARCH=arm64 go build -o output/daily-writer-darwin-arm64 .
+     ```
+4. 编译后的二进制文件将保存在 `output` 目录中
 
 # 4. 配置选项
 可执行文件支持以下命令行参数：
@@ -50,9 +64,15 @@ daily-writer-go/
 │   ├── css/           # 样式文件
 │   ├── js/            # JavaScript文件
 │   └── *.html         # HTML页面
+├── output/            # 编译后的多平台二进制文件
+│   ├── daily-writer-linux-amd64     # Linux x86-64
+│   ├── daily-writer-linux-arm64     # Linux ARM64
+│   ├── daily-writer-windows-amd64.exe # Windows x86-64
+│   ├── daily-writer-darwin-amd64    # macOS x86-64
+│   └── daily-writer-darwin-arm64    # macOS ARM64 (M系列芯片)
 ├── main.go            # 主入口
 ├── go.mod             # Go模块文件
-└── daily-writer.exe   # 编译后的可执行文件
+└── build-all.bat      # Windows编译脚本
 ```
 
 # 6. 技术栈
