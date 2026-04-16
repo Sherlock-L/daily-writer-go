@@ -1,0 +1,467 @@
+/* 基础样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Long Cang', cursive;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f5f5f5;
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+header h1 {
+    font-size: 24px;
+    color: #2c3e50;
+}
+
+button {
+    font-family: 'Long Cang', cursive;  /* 添加与textarea相同的字体 */
+    font-weight: bold;  /* 添加与textarea相同的字体粗细 */
+    padding: 8px 16px;
+    background-color: #8B4513; /* 复古棕色替代亮蓝色 */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #6D380C; /* 加深的棕色作为悬停效果 */
+}
+
+/* 编辑器样式 */
+.diary-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* 修改日记标题输入框样式 */
+#diary-title {
+    padding: 15px 20px;
+    font-size: 28px;
+    font-family: 'Long Cang', cursive;  /* 添加与textarea相同的字体 */
+    font-weight: bold;  /* 添加与textarea相同的字体粗细 */
+    border: 1px solid #d3c7a7;
+    border-radius: 4px 4px 0 0;
+    background-color: #f7f3e9;
+    box-shadow: 
+        inset 0 1px 3px rgba(0,0,0,0.05),
+        0 1px 0 rgba(255,255,255,0.8);
+    transition: all 0.4s ease;
+    transform-origin: left bottom;
+    transform: perspective(1000px) rotateY(0deg);
+    position: relative;
+}
+
+/* 修改日记内容文本框样式 */
+#diary-content {
+    padding: 20px;
+    font-size: 20px;
+    border: 1px solid #d3c7a7;
+    border-top: none;
+    border-radius: 0 0 4px 4px;
+    min-height: 300px;
+    resize: vertical;
+    font-family: 'Long Cang', cursive;
+    line-height: 1.8;
+    background-color: #f7f3e9;
+    font-weight: bold;
+    box-shadow: 
+        inset 0 1px 3px rgba(0,0,0,0.05),
+        0 1px 0 rgba(255,255,255,0.8);
+    transition: all 0.4s ease;
+    transform-origin: left bottom;
+    transform: perspective(1000px) rotateY(0deg);
+    position: relative;
+}
+
+/* 添加纸张纹理效果 */
+#diary-title::before, #diary-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: linear-gradient(90deg, rgba(200,180,150,0.03) 50%, transparent 50%),
+                      linear-gradient(rgba(200,180,150,0.03) 50%, transparent 50%);
+    background-size: 20px 20px;
+    pointer-events: none;
+}
+
+/* 添加书本装订线效果 */
+#diary-title::after, #diary-content::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 15px;
+    height: 100%;
+    background: linear-gradient(90deg, #e8e0cc, #f7f3e9);
+    box-shadow: inset -2px 0 3px rgba(0,0,0,0.05);
+    z-index: 1;
+}
+
+/* 调整输入框内边距，避免文字被装订线遮挡 */
+#diary-title {
+    padding-left: 30px;
+}
+
+#diary-content {
+    padding-left: 30px;
+}
+
+/* 添加鼠标悬停效果 - 书本翻页 */
+#diary-title:hover,
+#diary-content:hover {
+    transform: perspective(1000px) rotateY(1deg);
+    box-shadow: 
+        inset 0 1px 3px rgba(0,0,0,0.05),
+        2px 1px 5px rgba(0,0,0,0.1);
+    background-color: #f5efe3;
+}
+
+/* 优化整体容器样式，模拟书本 */
+.container {
+    max-width: 800px;
+    margin: 20px auto;
+    background-color: #f0ead6;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 
+        0 5px 15px rgba(0,0,0,0.1),
+        0 0 0 1px rgba(0,0,0,0.05),
+        inset 0 0 0 1px rgba(255,255,255,0.5);
+    position: relative;
+}
+
+/* 添加书本封面效果 */
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 30px;
+    height: 100%;
+    background: linear-gradient(90deg, #d4c4a5, #e8e0cc);
+    border-radius: 8px 0 0 8px;
+    box-shadow: inset -2px 0 5px rgba(0,0,0,0.1);
+    z-index: 2;
+}
+
+/* 调整容器内边距，为书本侧边留出空间 */
+.container header, .container main {
+    font-family: 'Long Cang', cursive;  /* 添加与textarea相同的字体 */
+    margin-left: 20px;
+}
+
+#save-btn {
+    align-self: flex-start;
+    padding: 10px 20px;
+    font-family: 'Long Cang', cursive;  /* 添加与textarea相同的字体 */
+    font-weight: bold;  /* 添加与textarea相同的字体粗细 */
+    background-color: #6B8E23; /* 复古绿色替代亮绿色 */
+}
+
+#save-btn:hover {
+    background-color: #556B2F; /* 加深的绿色作为悬停效果 */
+}
+
+/* 列表样式 */
+.search-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#search-input {
+    font-family: 'Long Cang', cursive;  /* 添加与textarea相同的字体 */
+    font-weight: bold;  /* 添加与textarea相同的字体粗细 */
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.diary-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.diary-item {
+    padding: 15px;
+    border: 1px solid #eee;
+    border-radius: 4px;
+    background-color: #f9f9f9;
+    transition: box-shadow 0.3s;
+}
+
+.diary-item:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.diary-item h3 {
+    margin-bottom: 5px;
+    color: #2c3e50;
+    font-weight: bold;  /* 加粗字体 */
+    font-size: 20px;    /* 原字体大小基础上调大4px */
+}
+
+.diary-date {
+    color: #7f8c8d;
+    font-size: 18px;
+    margin-bottom: 10px;
+    font-weight: bolder;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.diary-date span {
+     font-weight: bold;
+    margin: 0 5px;
+}
+
+.diary-excerpt {
+    color: #34495e;
+    margin-bottom: 10px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-weight: bold;  /* 加粗字体 */
+    font-size: 18px;    /* 原字体大小基础上调大4px */
+}
+
+.view-btn {
+    font-family: 'Long Cang', cursive;  /* 添加与textarea相同的字体 */
+    font-weight: bold;  /* 添加与textarea相同的字体粗细 */
+    background-color: #8B4513; /* 与普通按钮统一为复古棕色 */
+}
+
+/* 详情页样式 */
+.diary-detail {
+    padding: 15px;
+    border: 1px solid #eee;
+    border-radius: 4px;
+    background-color: #f9f9f9;
+}
+
+.diary-content {
+    margin-top: 15px;
+    font-family: 'Long Cang', cursive;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    font-weight: bold;  /* 加粗字体 */
+    font-size: 20px;    /* 原字体大小基础上调大4px */
+}
+
+/* 分页样式 */
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    margin-top: 20px;
+}
+
+.pagination button {
+    font-family: 'Long Cang', cursive;  /* 添加与textarea相同的字体 */
+    font-weight: bold;  /* 添加与textarea相同的字体粗细 */
+    padding: 6px 12px;
+    background-color: #D2B48C; /* 复古米色替代浅灰色 */
+    color: #333;
+}
+
+.pagination button.active {
+    background-color: #8B4513; /* 与普通按钮统一为复古棕色 */
+    color: white;
+}
+
+.pagination button:hover:not(.active) {
+    background-color: #BC8F8F; /* 加深的米色作为悬停效果 */
+}
+
+/* 加载和错误样式 */
+.loading {
+    text-align: center;
+    padding: 20px;
+    color: #7f8c8d;
+}
+
+.error-message {
+    text-align: center;
+    padding: 20px;
+    color: #e74c3c;
+    display: none;
+}
+
+.no-data {
+    text-align: center;
+    padding: 20px;
+    color: #7f8c8d;
+}
+
+/* 删除按钮样式 */
+#delete-btn {
+    font-family: 'Long Cang', cursive;  /* 添加与textarea相同的字体 */
+    font-weight: bold;  /* 添加与textarea相同的字体粗细 */
+    background-color: #8B0000; /* 复古深红色替代亮红色 */
+}
+
+#delete-btn:hover {
+    background-color: #6B0000; /* 加深的深红色作为悬停效果 */
+}
+
+/* 下载按钮样式 */
+#download-btn {
+    font-family: 'Long Cang', cursive;  /* 添加与textarea相同的字体 */
+    font-weight: bold;  /* 添加与textarea相同的字体粗细 */
+    background-color: #4A6741; /* 复古墨绿色替代普通按钮颜色 */
+}
+
+#download-btn:hover {
+    background-color: #3A5132; /* 加深的墨绿色作为悬停效果 */
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .paper {
+        padding: 20px;
+        min-height: 500px;
+    }
+    .diary-content, .detail-content {
+        font-size: 20px;
+    }
+    .diary-title, .detail-title {
+        font-size: 24px;
+    }
+    .header h1 {
+        font-size: 28px;
+    }
+    .list-btn, .back-btn, .save-btn {
+        font-size: 16px;
+        padding: 8px 15px;
+    }
+    .drawing-canvas {
+        height: 150px;
+    }
+}
+
+/* 心情和天气选择器样式 */
+/* 选择器容器样式 */
+.selector-container {
+    display: flex;
+    gap: 30px;
+    margin: 15px 0;
+}
+
+/* 选择器标题样式 */
+.selector-title {
+    font-family: 'Long Cang', cursive;
+    font-size: 22px;
+    color: #8B4513;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+/* 选项容器样式 */
+.options-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* 选项样式 */
+.option-item {
+    display: flex;
+    align-items: baseline; /* 修改为基线对齐 */
+    gap: 5px; /* 稍微减小间距 */
+    padding: 8px 12px;
+    background-color: #f7f3e9;
+    border: 1px solid #d3c7a7;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: 'Long Cang', cursive;
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    box-shadow: 
+        0 1px 3px rgba(0,0,0,0.05),
+        inset 0 1px 0 rgba(255,255,255,0.8);
+}
+
+.option-item:hover {
+    background-color: #e8e0cc;
+    transform: translateY(-2px);
+    box-shadow: 
+        0 3px 6px rgba(0,0,0,0.1),
+        inset 0 1px 0 rgba(255,255,255,0.8);
+}
+
+/* 选项选中样式 */
+.option-item.selected {
+    background-color: #e8e0cc;
+    border-color: #8B4513;
+    box-shadow: 
+        0 2px 4px rgba(0,0,0,0.1),
+        inset 0 1px 3px rgba(139,69,19,0.2);
+}
+
+/* 复选框样式 */
+.option-checkbox {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    display: inline-block;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+/* 图标样式 */
+.option-icon {
+    font-size: 20px; /* 稍微减小图标大小 */
+    width: 20px;
+    height: 20px;
+    display: inline-block;
+    text-align: center;
+}
+
+/* 文本样式 */
+.option-text {
+    line-height: 1.2;
+}
+
+/* 添加到现有样式中 */
+.diary-mood-weather {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 10px 0;
+    color: #555;
+}

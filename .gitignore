@@ -1,0 +1,13 @@
+frontend/.idea
+backend/.idea
+/.idea
+backend/storage/.DS_Store
+backend/.DS_Store
+.DS_Store
+*~
+api/__pycache__/
+api/routes/__pycache__/
+__pycache__
+absolute/
+api/routes/__pycache__/
+*.db

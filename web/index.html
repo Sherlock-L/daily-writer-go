@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日记本</title>
+     <!-- <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Long+Cang&display=swap" rel="stylesheet"> -->
+    <style>
+        @font-face {
+            font-family: 'Long Cang';
+            font-style: normal;
+            font-weight: 400;
+            src: url('fonts/LongCang-Regular.ttf') format('truetype');
+        }
+    </style>
+    <link rel="stylesheet" href="./css/style.css">
+    <!-- 引入自定义弹窗样式 -->
+    <link rel="stylesheet" href="./css/modal.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <button id="dashboard">时光印记</button>
+            <h1>墨写时光</h1>
+             <button id="back-to-list">岁月索引</button>
+        </header>
+        <main>
+            <div class="diary-editor">
+                <input type="text" id="diary-title" placeholder="请输入标题">
+
+                <!-- 心情和天气选项容器 -->
+                <div class="selector-container">
+                    <div id="mood-selector"></div>
+                    <div id="weather-selector"></div>
+                </div>
+
+                <textarea id="diary-content" placeholder="请输入日记内容..."></textarea>
+                <button id="save-btn">存封此页</button>
+            </div>
+        </main>
+    </div>
+    <script type="module" src="./js/moodWeather.js"></script>
+    <!-- 引入自定义弹窗脚本 -->
+    <script type="module" src="./js/modal.js"></script>
+    <script type="module" src="./js/script.js"></script>
+    <script>
+    // 看板按钮事件
+    document.getElementById('dashboard').addEventListener('click', function() {
+        window.location.href = 'dashboard.html';
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>岁月索引</title>
+        <style>
+        @font-face {
+            font-family: 'Long Cang';
+            font-style: normal;
+            font-weight: 400;
+            src: url('fonts/LongCang-Regular.ttf') format('truetype');
+        }
+    </style>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <button id="new-diary" style="background-color: #6B8E23;">墨写时光</button>
+            <h1>岁月索引</h1>
+            <button id="dashboard">时光印记</button>
+        </header>
+        <main>
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="搜索标题...">
+                <button id="search-btn">寻迹</button>
+            </div>
+            <div id="loading" class="loading">加载中...</div>
+            <div id="diary-list" class="diary-list"></div>
+            <div id="pagination" class="pagination"></div>
+        </main>
+    </div>
+    <script type="module" src="./js/list.js"></script>
+</body>
+</html>
